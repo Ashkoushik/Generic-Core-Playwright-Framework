@@ -1,0 +1,66 @@
+# Azure DevOps pipeline. Secrets (QA_USER, QA_USER_PASSWORD) come from a variable group / secret variables.
+trigger:
+  branches:
+    include: [main]
+
+parameters:
+  - name: suite
+    displayName: Suite
+    type: string
+    default: smoke
+    values: [smoke, regression, all]
+  - name: environment
+    displayName: Environment (config/environments/<name>.env)
+    type: string
+    default: qa
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: playwright-secrets # define QA_USER and QA_USER_PASSWORD (secret) in Pipelines > Library
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '20.x'
+
+  - script: npm ci
+    displayName: Install dependencies
+
+  - script: npx playwright install --with-deps chromium
+    displayName: Install browsers
+
+  - script: |
+      if [ "${{ parameters.suite }}" = "all" ]; then
+        npx playwright test
+      else
+        npx playwright test --grep @${{ parameters.suite }}
+      fi
+    displayName: Run Playwright tests
+    env:
+      CI: 'true'
+      ENV: ${{ parameters.environment }}
+      QA_USER: $(QA_USER)
+      QA_USER_PASSWORD: $(QA_USER_PASSWORD)
+
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: test-results/junit.xml
+      testRunTitle: Playwright ${{ parameters.suite }} (${{ parameters.environment }})
+
+  - task: PublishPipelineArtifact@1
+    condition: always()
+    inputs:
+      targetPath: playwright-report
+      artifact: playwright-report
+    displayName: Publish HTML report
+
+  - task: PublishPipelineArtifact@1
+    condition: always()
+    inputs:
+      targetPath: test-results
+      artifact: test-results
+    displayName: Publish traces, screenshots, videos

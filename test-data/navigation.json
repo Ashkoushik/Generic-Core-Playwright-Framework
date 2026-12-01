@@ -1,0 +1,6 @@
+{
+  "homeUrl": "/inventory.html",
+  "cartUrl": "/cart.html",
+  "homeTitle": "Products",
+  "menuLinks": ["allItems", "about", "logout", "reset"]
+}
