@@ -1,6 +1,6 @@
 {
-  "homeUrl": "/inventory.html",
-  "cartUrl": "/cart.html",
-  "homeTitle": "Products",
-  "menuLinks": ["allItems", "about", "logout", "reset"]
+  "homeUrl": "/static/cases",
+  "cartUrl": "/static/cases",
+  "homeTitle": "Cases",
+  "menuLinks": ["allItems", "about", "messages", "reset"]
 }

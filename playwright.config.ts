@@ -24,7 +24,7 @@ export default defineConfig({
   use: {
     baseURL,
     // Headless by default (headed Chrome cannot launch on this machine). Override with HEADLESS=false.
-    headless: process.env.HEADLESS ? process.env.HEADLESS === 'true' : true,
+    headless: process.env.HEADLESS ? process.env.HEADLESS === 'false' : false,
     testIdAttribute: process.env.TEST_ID_ATTRIBUTE ?? 'data-test', // app-specific; override per project
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

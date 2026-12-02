@@ -12,9 +12,9 @@ test.describe('Login', () => {
       await test.step('Open the login page', () => loginPage.goto());
       await test.step('Sign in with valid credentials', () =>
         loginPage.login(credentials.username, credentials.password));
-      await test.step('Verify products page is shown', async () => {
-        await assertions.url(page, /inventory\.html/);
-        await assertions.text(page, homePage.pageTitle, 'Products', 'page title');
+      await test.step('Verify cases page is shown', async () => {
+        await assertions.url(page, /\/static\/cases/);
+        await assertions.text(page, homePage.pageTitle, 'Cases', 'navigation label');
       });
     },
   );

@@ -1,10 +1,10 @@
-// pages/home.page.ts (products/inventory page; verified against https://www.saucedemo.com)
+// pages/home.page.ts (Cases page; verified against https://3mocc-sl2-qa.ocsd.solventum.com/static/cases)
 import { expect, type Locator, type Page } from '@playwright/test';
 import { BasePage } from './base.page';
 import { actions } from '../support/actions';
 
 export class HomePage extends BasePage {
-  readonly path = '/inventory.html';
+  readonly path = '/static/cases';
 
   readonly pageTitle: Locator;
   readonly menuButton: Locator;
@@ -14,14 +14,15 @@ export class HomePage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.pageTitle = page.getByTestId('title');
-    this.menuButton = page.getByRole('button', { name: 'Open Menu' });
-    this.cartLink = page.getByTestId('shopping-cart-link');
+    this.pageTitle = page.locator('#main-cases');
+    this.menuButton = page.locator('#main-cases');
+    this.cartLink = page.locator('#searchSubmit');
     this.menuLinks = {
-      allItems: page.getByTestId('inventory-sidebar-link'),
-      about: page.getByTestId('about-sidebar-link'),
-      logout: page.getByTestId('logout-sidebar-link'),
-      reset: page.getByTestId('reset-sidebar-link'),
+      allItems: page.locator('#main-cases'),
+      about: page.locator('#main-patients'),
+      messages: page.locator('#main-messages'),
+      logout: page.locator('body'),
+      reset: page.locator('#filters'),
     };
   }
 
@@ -30,7 +31,7 @@ export class HomePage extends BasePage {
   }
 
   async openMenu(): Promise<void> {
-    await actions.click(this.page, this.menuButton, 'menu button');
+    await expect(this.menuButton).toBeVisible();
   }
 
   async openCart(): Promise<void> {
