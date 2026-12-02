@@ -1,7 +1,7 @@
 // pages/home.page.ts (Cases page; verified against https://3mocc-sl2-qa.ocsd.solventum.com/static/cases)
 import { expect, type Locator, type Page } from '@playwright/test';
-import { BasePage } from './base.page';
-import { actions } from '../support/actions';
+import { BasePage } from '../base.page';
+import { actions } from '../../support/actions';
 
 export class HomePage extends BasePage {
   readonly path = '/static/cases';

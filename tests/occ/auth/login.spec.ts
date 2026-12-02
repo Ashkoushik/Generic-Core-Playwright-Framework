@@ -1,6 +1,6 @@
 // tests/auth/login.spec.ts (sample; TC-IDs are placeholders until mapped to an approved test-case set)
-import { test } from '../../fixtures';
-import { assertions } from '../../support/assertions';
+import { test } from '../../../fixtures/occ.fixture';
+import { assertions } from '../../../support/assertions';
 
 type Users = { invalidLogin: { username: string; password: string } };
 

@@ -1,6 +1,6 @@
 // tests/navigation/navigation.spec.ts (sample; TC-IDs are placeholders)
-import { test } from '../../fixtures';
-import { assertions } from '../../support/assertions';
+import { test } from '../../../fixtures/occ.fixture';
+import { assertions } from '../../../support/assertions';
 
 type Nav = { homeUrl: string; cartUrl: string; homeTitle: string; menuLinks: string[] };
 

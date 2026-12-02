@@ -1,14 +1,16 @@
 // playwright.config.ts
-import './support/env'; // must be first: loads ENV-specific config
+import { APP_NAME, ENV_NAME, PROJECT } from './support/env'; // must be first: loads APP/ENV-specific config
 import { defineConfig, devices } from '@playwright/test';
 import { assertSafeTarget } from './support/env-guard';
 
 const baseURL = assertSafeTarget(process.env.BASE_URL);
+const runDir = `${APP_NAME}/${ENV_NAME}`; // separate results and reports per app + environment
 const isCI = !!process.env.CI;
 
 export default defineConfig({
-  testDir: './tests',
-  outputDir: 'test-results/artifacts',
+  testDir: `./${PROJECT.testDir}`,
+  outputDir: `test-results/${runDir}/artifacts`,
+  metadata: { project: PROJECT.name, env: ENV_NAME, baseURL },
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0, // retries expose flakiness; report retried passes as "flaky"
@@ -17,15 +19,15 @@ export default defineConfig({
   expect: { timeout: 5_000 },
   reporter: [
     ['list'],
-    ['html', { open: 'never', outputFolder: 'playwright-report' }],
-    ['junit', { outputFile: 'test-results/junit.xml' }],
-    ['json', { outputFile: 'test-results/results.json' }],
+    ['html', { open: 'never', outputFolder: `playwright-report/${runDir}` }],
+    ['junit', { outputFile: `test-results/${runDir}/junit.xml` }],
+    ['json', { outputFile: `test-results/${runDir}/results.json` }],
   ],
   use: {
     baseURL,
     // Headless by default (headed Chrome cannot launch on this machine). Override with HEADLESS=false.
     headless: process.env.HEADLESS ? process.env.HEADLESS === 'false' : false,
-    testIdAttribute: process.env.TEST_ID_ATTRIBUTE ?? 'data-test', // app-specific; override per project
+    testIdAttribute: process.env.TEST_ID_ATTRIBUTE ?? PROJECT.testIdAttribute ?? 'data-test',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

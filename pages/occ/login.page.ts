@@ -1,7 +1,7 @@
 // pages/login.page.ts (verified against https://3mocc-sl2-qa.ocsd.solventum.com/static/welcome)
 import { expect, type Locator, type Page } from '@playwright/test';
-import { BasePage } from './base.page';
-import { actions } from '../support/actions';
+import { BasePage } from '../base.page';
+import { actions } from '../../support/actions';
 
 export class LoginPage extends BasePage {
   readonly path = '/static/welcome';

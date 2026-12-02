@@ -9,10 +9,16 @@ parameters:
     type: string
     default: smoke
     values: [smoke, regression, all]
+  - name: app
+    displayName: Application (config/projects.ts)
+    type: string
+    default: occ
+    values: [occ, banking, insurance]
   - name: environment
-    displayName: Environment (config/environments/<name>.env)
+    displayName: Environment (config/environments/<app>/<name>.env)
     type: string
     default: qa
+    values: [qa, uat]
 
 pool:
   vmImage: ubuntu-latest
@@ -40,27 +46,29 @@ steps:
     displayName: Run Playwright tests
     env:
       CI: 'true'
+      APP: ${{ parameters.app }}
       ENV: ${{ parameters.environment }}
-      QA_USER: $(QA_USER)
+      QA_USER: $(QA_USER) # legacy occ credentials
       QA_USER_PASSWORD: $(QA_USER_PASSWORD)
+      # add <APP>_<ENV>_USER / <APP>_<ENV>_PASSWORD secrets for each app/env you run
 
   - task: PublishTestResults@2
     condition: always()
     inputs:
       testResultsFormat: JUnit
-      testResultsFiles: test-results/junit.xml
-      testRunTitle: Playwright ${{ parameters.suite }} (${{ parameters.environment }})
+      testResultsFiles: test-results/${{ parameters.app }}/${{ parameters.environment }}/junit.xml
+      testRunTitle: Playwright ${{ parameters.app }} ${{ parameters.suite }} (${{ parameters.environment }})
 
   - task: PublishPipelineArtifact@1
     condition: always()
     inputs:
-      targetPath: playwright-report
-      artifact: playwright-report
+      targetPath: playwright-report/${{ parameters.app }}/${{ parameters.environment }}
+      artifact: playwright-report-${{ parameters.app }}-${{ parameters.environment }}
     displayName: Publish HTML report
 
   - task: PublishPipelineArtifact@1
     condition: always()
     inputs:
-      targetPath: test-results
-      artifact: test-results
+      targetPath: test-results/${{ parameters.app }}/${{ parameters.environment }}
+      artifact: test-results-${{ parameters.app }}-${{ parameters.environment }}
     displayName: Publish traces, screenshots, videos
